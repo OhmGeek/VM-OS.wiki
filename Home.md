@@ -26,3 +26,10 @@ This section will be split/will be separated later into a write up. This contain
 ![Unable to mount root fs](https://user-images.githubusercontent.com/3812489/158016432-cd8b0ddb-a9dd-4acf-8366-7b2a294133dd.png)
 
 This confused me slightly: seems as though the root fs isn't set up properly/in the right format, but the question is: how to fix this?
+
+https://unix.stackexchange.com/questions/67462/linux-kernel-is-not-finding-the-initrd-correctly
+
+In general, while this might work, there's probably an easier way: create a GZIP file containing the file system structure.
+
+
+
