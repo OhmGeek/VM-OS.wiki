@@ -80,6 +80,6 @@ With this, and lots of trial and error later, we get something booting. Now for 
 
 What about Windows 98? This surely won't work? Well partly yes and no: it boots, and console based things work, but the UI portions don't (as expected).
 
+![Screenshot from 2022-03-13 21-03-35](https://user-images.githubusercontent.com/3812489/158079185-d8372a09-2a82-4a6d-bf2d-96541d7dd3df.png)
 
-
-
+It then boots into a completely blank screen when trying to load the UI (because we don't have VGA support).
