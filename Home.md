@@ -31,5 +31,35 @@ https://unix.stackexchange.com/questions/67462/linux-kernel-is-not-finding-the-i
 
 In general, while this might work, there's probably an easier way: create a GZIP file containing the file system structure.
 
+To start with, lets go back to basics: use a prebuilt tool to do this. Also use a prebuild kernel (the one provided by Fedora).
 
+I used [https://github.com/venomlinux/mkinitramfs](https://github.com/venomlinux/mkinitramfs) to build the initrd, and changed /init to be my own one. Did it work? Well, sort of....
+
+It booted, found the root file system (so some progress) but couldn't run /init
+
+2. The importance of statically linking:
+Exit code -2: but what does this really mean? It means a file doesn't exist. However, /init does exist? 
+
+Running `gcc main.c -o init" builds a dynamic executable, which has a dynamic link on libc.
+
+In fact, you can see this in action - compile it as such, and then run `ldd init`:
+
+```bash
+[ryan@lexo init]$ ldd init 
+        linux-vdso.so.1 (0x00007fff019b1000)
+        libc.so.6 => /lib64/libc.so.6 (0x00007f5f4fd3c000)
+        /lib64/ld-linux-x86-64.so.2 (0x00007f5f4ff61000)
+```
+
+This is dynamically linked, as the first file called is actually the linker (ld), which then links this file with other associated libraries.
+
+As such, that exit code -2 actually means "the linker doesn't exist/one of the provided libraries doesn't exist", which is the case.
+
+We can solve this by running `gcc -static main.c -o init`: compile this while including libc into the binary itself. At first, this failed because of a missing dependency. You need the static libc libraries installing, which on Fedora is easily fixed by running `yum -y install glibc-static`.
+
+Then, success!
+
+![Screenshot from 2022-03-13 09-48-42](https://user-images.githubusercontent.com/3812489/158054017-cddc3b66-40d1-4d92-b2ac-2d1c1da002c1.png)
+
+This isn't much, but shows it works.
 
