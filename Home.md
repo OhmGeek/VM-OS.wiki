@@ -63,3 +63,23 @@ Then, success!
 
 This isn't much, but shows it works.
 
+3. Adding Qemu to the mix
+Compiling Qemu using static libs seems tricky. As such, we can cheat and dynamically link everything.
+
+`ldd` shows the associated linked libraries. We can write scripts to copy these linked libs from the host OS, to our custom OS.
+
+We then copy the host qemu binaries and include them in the image.
+
+Does it work? Not quite. `system(...)` in C runs some command using the root shell `/bin/sh` which doesn't exist. Adding in the host `/bin/sh` causes this to work properly and invoke Qemu.
+
+We also need to include the bootloader rom images (from `usr/share/seabios) for this to work properly. 
+
+With this, and lots of trial and error later, we get something booting. Now for the image! I copied FreeDOS into the images/ folder and added an entry into main.c to boot QEMU into it using "-cdrom" and it worked:
+ 
+![Screenshot from 2022-03-13 20-58-58](https://user-images.githubusercontent.com/3812489/158079032-080f87df-4796-4987-83f3-9402dec6be35.png)
+
+What about Windows 98? This surely won't work? Well partly yes and no: it boots, and console based things work, but the UI portions don't (as expected).
+
+
+
+
